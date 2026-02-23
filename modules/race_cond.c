@@ -18,7 +18,7 @@
 #include <linux/smp.h>
 
 #define CPU_COUNT 4
-#define ITERS 4
+#define ITERS 1000000
 
 volatile int shared_data = 0;
 // thread values
@@ -75,6 +75,7 @@ static void mod_exit(void) {
     kthread_stop(thread_task_arr[cpu]);
   }
 
+  printk(KERN_ALERT "shared_data=%d\n", shared_data);
   printk(KERN_ALERT "monitor module is being unloaded\n");
 }
 
