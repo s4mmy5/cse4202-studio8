@@ -18,22 +18,23 @@
 #include <linux/smp.h>
 
 #define CPU_COUNT 4
+#define ITERS 4
 
+volatile int shared_data = 0;
 // thread values
 static struct task_struct *thread_task_arr [CPU_COUNT];
 
 int thread_runner(void *data) {
-  int cpu;
+  int cpu, i ;
   do {
     cpu = get_cpu();
+
     printk(KERN_ALERT "Loop reached!\n"
-           "CPU: %d\n"
-           "Number of Voluntary Context Switches: %ld\n"
-           "Number of InVoluntary Context Switches: %ld\n",
-           cpu,
-           current->nvcsw,
-           current->nivcsw);
+           "CPU: %d\n", cpu);
     put_cpu();
+
+    for (i = 0; i < ITERS; ++i) ++shared_data;
+
     set_current_state(TASK_INTERRUPTIBLE);
     schedule();
   } while (!kthread_should_stop());
@@ -43,7 +44,7 @@ int thread_runner(void *data) {
 }
 
 /* init function - logs that initialization happened, returns success */
-static int monitor_init(void) {
+static int mod_init(void) {
   int cpu;
 
   printk(KERN_ALERT "module initialized");
@@ -67,7 +68,7 @@ static int monitor_init(void) {
 }
 
 /* exit function - logs that the module is being removed */
-static void monitor_exit(void) {
+static void mod_exit(void) {
   int cpu;
 
   for (cpu = 0; cpu < CPU_COUNT; ++cpu) {
@@ -77,8 +78,8 @@ static void monitor_exit(void) {
   printk(KERN_ALERT "monitor module is being unloaded\n");
 }
 
-module_init(monitor_init);
-module_exit(monitor_exit);
+module_init(mod_init);
+module_exit(mod_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("CSE 4202 Team");

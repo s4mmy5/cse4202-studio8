@@ -1,0 +1,1 @@
+cmd_/build/cse4202-studio8/modules/mt_monitor_mod.ko := arm-linux-gnueabihf-ld -r -EL --build-id=sha1  -T scripts/module.lds -o /build/cse4202-studio8/modules/mt_monitor_mod.ko /build/cse4202-studio8/modules/mt_monitor_mod.o /build/cse4202-studio8/modules/mt_monitor_mod.mod.o;  true
