@@ -1,1 +1,1 @@
-obj-m := mt_monitor_mod.o
+obj-m := race_cond.o

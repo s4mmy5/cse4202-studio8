@@ -1,1 +1,0 @@
-cmd_/build/cse4202-studio8/modules/Module.symvers := sed 's/ko$$/o/' /build/cse4202-studio8/modules/modules.order | scripts/mod/modpost -m -a   -o /build/cse4202-studio8/modules/Module.symvers -e -i Module.symvers   -n -T -
