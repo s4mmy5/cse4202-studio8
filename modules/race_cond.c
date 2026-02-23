@@ -26,20 +26,22 @@ static struct task_struct *thread_task_arr [CPU_COUNT];
 
 int thread_runner(void *data) {
   int cpu, i ;
-  do {
     cpu = get_cpu();
-
     printk(KERN_ALERT "Loop reached!\n"
            "CPU: %d\n", cpu);
     put_cpu();
 
     for (i = 0; i < ITERS; ++i) ++shared_data;
 
+    cpu = get_cpu();
+    printk(KERN_ALERT "Loop terminated!\n"
+           "CPU: %d\n", cpu);
+    put_cpu();
+  do {
     set_current_state(TASK_INTERRUPTIBLE);
     schedule();
   } while (!kthread_should_stop());
 
-  printk(KERN_ALERT "Loop terminated, exiting thread!\n");
   return 0;
 }
 
