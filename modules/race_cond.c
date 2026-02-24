@@ -1,10 +1,6 @@
 /*
- * monitor_mod.c: This module interval parameters and prints out a log every
- * time said interval elapses. It also makes use of a single kernel thread
- * for the logging process.
  * AUTHORS:
- *  1. Arnav Sreenivasan <a.sreenivasan@wustl.edu>
- *  2. Jonathan Rodriguez Gomez <j.rodriguezgomez@wustl.edu>
+ *  1. Jonathan Rodriguez Gomez <j.rodriguezgomez@wustl.edu>
  */
 
 #include <linux/errno.h>

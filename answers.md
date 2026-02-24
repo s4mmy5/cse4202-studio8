@@ -7,7 +7,6 @@ a. Jonathan Rodriguez Gomez
 
 2. Race-condition implementation:
 
-FIXME
 thread_runner function:
 
 ```
@@ -245,9 +244,7 @@ mod_init
 ```
 static int mod_init(void) {
   int cpu;
-  mutex_lock(&mutex);
   shared_data = 0;
-  mutex_unlock(&mutex);
 
   printk(KERN_ALERT "module initialized");
 
@@ -280,9 +277,7 @@ static void mod_exit(void) {
     kthread_stop(thread_task_arr[cpu]);
   }
 
-  mutex_lock(&mutex);
   printk(KERN_ALERT "shared_data=%d\n", shared_data);
-  mutex_unlock(&mutex);
   printk(KERN_ALERT "monitor module is being unloaded\n");
 }
 ```
